@@ -14,9 +14,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pranav-pramod-dwivedi/jarvis/releases"><img src="https://img.shields.io/badge/Android-10%2B-blue.svg" alt="Android 10+"></a>
-  <a href="https://github.com/pranav-pramod-dwivedi/jarvis/releases"><img src="https://img.shields.io/badge/License-Apache%202.0-orange.svg" alt="Apache 2.0"></a>
+  <a href="https://github.com/karnikatanu13-tech/jarvis/releases"><img src="https://img.shields.io/badge/Android-10%2B-blue.svg" alt="Android 10+"></a>
+  <a href="https://github.com/karnikatanu13-tech/jarvis/releases"><img src="https://img.shields.io/badge/License-Apache%202.0-orange.svg" alt="Apache 2.0"></a>
 </p>
+
+---
+
+> **📦 Repository moved**
+>
+> Jarvis was originally developed by Pranav Pramod Dwivedi at `pranav-pramod-dwivedi/jarvis`.
+> That GitHub account was suspended in **December 2026**, and the original repository is no longer reachable.
+> This repository is the continuation of the same project, now hosted at
+> [`karnikatanu13-tech/jarvis`](https://github.com/karnikatanu13-tech/jarvis), with the full commit history preserved.
 
 ---
 
@@ -194,7 +203,7 @@ The app remains actively maintained while MCP becomes a major development focus.
 Clone the repository:
 
 ```bash
-git clone https://github.com/pranav-pramod-dwivedi/jarvis.git
+git clone https://github.com/karnikatanu13-tech/jarvis.git
 cd jarvis
 ```
 
