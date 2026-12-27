@@ -8,7 +8,6 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.widget.Toast
 import com.pr4nav.jarvis.tools.CanonicalToolRegistry
-import com.pr4nav.jarvis.voice.JarvisVoiceEngine
 import org.json.JSONObject
 
 /**
@@ -19,7 +18,6 @@ class JarvisBrowserBridge(
     private val context: Context,
     private val webView: WebView,
     private val currentApp: JarvisBrowserApp,
-    private val voiceEngine: JarvisVoiceEngine? = null,
     private val onSaveRequested: ((title: String, desc: String) -> Unit)? = null,
     private val onCloseRequested: (() -> Unit)? = null
 ) {
@@ -54,7 +52,6 @@ class JarvisBrowserBridge(
         Log.i(TAG, "Web app requested speech: $text")
         mainHandler.post {
             try {
-                voiceEngine?.speak(text, interrupt = false)
             } catch (e: Exception) {
                 Log.w(TAG, "Failed speaking text from web app: ${e.message}")
             }

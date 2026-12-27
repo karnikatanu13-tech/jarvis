@@ -26,7 +26,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.pr4nav.jarvis.chat.ChatUi
-import com.pr4nav.jarvis.llm.GeminiCloudLLM
 import com.pr4nav.jarvis.llm.GeminiLiveClient
 import com.pr4nav.jarvis.llm.LiveAudioPlayer
 import org.json.JSONObject
@@ -118,9 +117,6 @@ class LivePlaygroundActivity : AppCompatActivity() {
         input = findViewById(R.id.live_input)
 
         findViewById<View>(R.id.btn_back)?.setOnClickListener { finish() }
-        findViewById<View>(R.id.btn_live_keys)?.setOnClickListener {
-            startActivity(Intent(this, ProviderKeysActivity::class.java))
-        }
         btnConnect.setOnClickListener { toggleConnect() }
         btnModality.setOnClickListener {
             audioResponses = !audioResponses
@@ -140,7 +136,7 @@ class LivePlaygroundActivity : AppCompatActivity() {
         }
         btnMic.setOnClickListener { toggleMic() }
 
-        val keyOk = GeminiCloudLLM.getApiKey(this).isNotBlank()
+        val keyOk = GeminiLiveClient.getApiKey(this).isNotBlank()
         note(
             if (keyOk) "Gemini key found. Model: native-audio-dialog. Tap CONNECT."
             else "No Gemini key — tap KEYS to add one, then CONNECT."

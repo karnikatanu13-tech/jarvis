@@ -39,7 +39,6 @@ import kotlinx.coroutines.withContext
 enum class SetupStage {
     STAGE_1_FIRST_TIME_SETUP,
     STAGE_2_TERMUX_CHECK,
-    STAGE_3_AGY_CHECK,
     STAGE_4_PERMISSION_DENIED_FIX
 }
 
@@ -145,13 +144,6 @@ fun SetupFlowScreen(onFlowComplete: () -> Unit) {
                 NativeSetupVisualizer(
                     title = "Verifying Environment",
                     subtitle = "Checking Termux execution bridge and permissions…",
-                    dmSansFamily = dmSansFamily
-                )
-            }
-            SetupStage.STAGE_3_AGY_CHECK -> {
-                NativeSetupVisualizer(
-                    title = "Checking Autonomous Agent",
-                    subtitle = "Verifying local agent tools and environment…",
                     dmSansFamily = dmSansFamily
                 )
             }

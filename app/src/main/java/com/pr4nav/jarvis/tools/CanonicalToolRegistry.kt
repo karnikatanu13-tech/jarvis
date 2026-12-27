@@ -75,58 +75,6 @@ object CanonicalToolRegistry {
         register(rememberDef.copy(name = "search_context"))
         register(rememberDef.copy(name = "query_memory"))
 
-        // pin.create: Creates a persistent, sticky human pin (non-swipeable)
-        register(
-            CanonicalToolDef(
-                name = "pin.create",
-                description = "Creates a persistent, non-swipeable sticky human pin notification for reminders, study check-ins, or tasks with actions (done/snooze/talk).",
-                argumentSchema = JSONObject().apply {
-                    put("type", "object")
-                    put("properties", JSONObject().apply {
-                        put("title", JSONObject().put("type", "string").put("description", "Terse, lowercase title of the pin"))
-                        put("body", JSONObject().put("type", "string").put("description", "One-line action body"))
-                        put("priority", JSONObject().put("type", "string").put("description", "NORMAL, JEE_STUDY, CRITICAL, or SYSTEM"))
-                    })
-                    put("required", JSONArray().put("title").put("body"))
-                },
-                backend = ToolBackend.ANDROID_NATIVE,
-                execute = { ctx, args ->
-                    val title = args.optString("title", "pin")
-                    val body = args.optString("body", "")
-                    val prioStr = args.optString("priority", "NORMAL").uppercase()
-                    val prio = try { com.pr4nav.jarvis.pin.PinPriority.valueOf(prioStr) } catch (_: Exception) { com.pr4nav.jarvis.pin.PinPriority.NORMAL }
-                    val id = "pin_${System.currentTimeMillis()}"
-                    val created = com.pr4nav.jarvis.pin.StickyPinManager.postPin(ctx, id, title, body, prio, isProactive = false)
-                    if (created != null) {
-                        ToolResult.ok(JSONObject().put("status", "PIN_POSTED").put("id", id).put("title", title))
-                    } else {
-                        ToolResult.failure("PIN_FAILED", "Could not post sticky pin")
-                    }
-                }
-            )
-        )
-
-        // pin.dismiss: Dismisses an active pin by id
-        register(
-            CanonicalToolDef(
-                name = "pin.dismiss",
-                description = "Dismisses or acknowledges an active sticky human pin by id.",
-                argumentSchema = JSONObject().apply {
-                    put("type", "object")
-                    put("properties", JSONObject().apply {
-                        put("id", JSONObject().put("type", "string").put("description", "ID of pin to dismiss"))
-                    })
-                    put("required", JSONArray().put("id"))
-                },
-                backend = ToolBackend.ANDROID_NATIVE,
-                execute = { ctx, args ->
-                    val id = args.optString("id", "")
-                    com.pr4nav.jarvis.pin.StickyPinManager.acknowledgePin(ctx, id)
-                    ToolResult.ok(JSONObject().put("status", "PIN_DISMISSED").put("id", id))
-                }
-            )
-        )
-
         // system.torch (and aliases: torch, flashlight_on, flashlight_off, set_flashlight)
         val torchDef = CanonicalToolDef(
             name = "system.torch",
@@ -962,25 +910,10 @@ object CanonicalToolRegistry {
             }
         ))
 
-        // jarvis_environment
-        register(CanonicalToolDef(
-            name = "jarvis_environment",
-            description = "Discovers real system environment, storage mounts, and toolchain state.",
-            argumentSchema = JSONObject().apply {
-                put("type", "object")
-                put("properties", JSONObject())
-            },
-            defaultTimeoutMs = 10_000L,
-            execute = { ctx, _ ->
-                val snap = com.pr4nav.jarvis.environment.JarvisEnvironment.getSnapshot(ctx, forceRefresh = true)
-                ToolResult.ok(snap.toJson())
-            }
-        ))
-
-        // take_screenshot (Text-only + coordinates for zero-latency agent reading; graphical screenshots reserved for AGY)
+        // take_screenshot
         register(CanonicalToolDef(
             name = "take_screenshot",
-            description = "High-speed text-only screen capture that reads all text and coordinates on current display into /storage/emulated/0/JARVIS/workspace/screen_capture.txt. Graphic image screenshots are restricted to AGY.",
+            description = "High-speed text-only screen capture that reads all text and coordinates on current display into /storage/emulated/0/JARVIS/workspace/screen_capture.txt.",
             argumentSchema = JSONObject().apply {
                 put("type", "object")
                 put("properties", JSONObject())
@@ -992,7 +925,7 @@ object CanonicalToolRegistry {
                     put("type", "text_coordinates")
                     put("file", "/storage/emulated/0/JARVIS/workspace/screen_capture.txt")
                     put("content", txt)
-                    put("note", "Text-only capture with coordinates. Graphic image screenshots are restricted to AGY.")
+                    put("note", "Text-only capture with coordinates.")
                 }
                 ToolResult.ok(json)
             }

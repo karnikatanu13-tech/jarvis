@@ -12,7 +12,6 @@ import java.util.Locale
 enum class SessionType {
     AGENT_CHAT,
     VOICE_CHAT,
-    AGY_CODING
 }
 
 data class SessionMessage(
@@ -35,7 +34,7 @@ data class JarvisSession(
     var lastUsedMs: Long,
     val messages: MutableList<SessionMessage> = mutableListOf(),
     var workingDir: String = "/sdcard",
-    var modelUsed: String = "Groq Compound Mini / AGY"
+    var modelUsed: String = "Gemini Live"
 )
 
 /**
@@ -70,7 +69,6 @@ object JarvisSessionManager {
         val typePrefix = when (type) {
             SessionType.AGENT_CHAT -> "chat"
             SessionType.VOICE_CHAT -> "voice"
-            SessionType.AGY_CODING -> "agy"
         }
         val id = "${typePrefix}_$now"
         val title = generateTitle(now)
@@ -256,7 +254,7 @@ object JarvisSessionManager {
         val type = try { SessionType.valueOf(typeStr) } catch (_: Exception) { SessionType.AGENT_CHAT }
         val lastUsed = obj.optLong("lastUsedMs", createdAt)
         val workingDir = obj.optString("workingDir", "/sdcard")
-        val modelUsed = obj.optString("modelUsed", "Groq Compound Mini / AGY")
+        val modelUsed = obj.optString("modelUsed", "Gemini Live")
 
         val messages = ArrayList<SessionMessage>()
         val msgArr = obj.optJSONArray("messages")

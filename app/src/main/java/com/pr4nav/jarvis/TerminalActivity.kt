@@ -64,7 +64,7 @@ class TerminalActivity : AppCompatActivity() {
         scroll.addView(out)
         root.addView(scroll)
 
-        val tests = listOf("pwd", "id", "uname -a", "agy --version", "python3 --version", "opencode --version")
+        val tests = listOf("pwd", "id", "uname -a", "python3 --version")
         val hscroll = android.widget.HorizontalScrollView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,

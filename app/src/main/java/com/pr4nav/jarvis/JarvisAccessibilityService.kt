@@ -13,6 +13,9 @@ class JarvisAccessibilityService : AccessibilityService() {
         @Volatile var instance: JarvisAccessibilityService? = null
             private set
 
+        @Volatile var remoteOverlay: RemoteControlOverlay? = null
+            private set
+
         data class NodeRef(
             val path: List<Int>, val text: String, val desc: String,
             val cls: String, val viewId: String,
@@ -137,6 +140,8 @@ class JarvisAccessibilityService : AccessibilityService() {
 
         fun screenText(): String = screenTextWithCoordinates()
 
+        fun screenTextWithVision(): String = ScreenVisionReader.readCurrentScreen()
+
         fun screenTextWithCoordinates(): String {
             val nodes = walk(250)
             if (nodes.isNotEmpty()) {
@@ -216,18 +221,20 @@ class JarvisAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        try { remoteOverlay = RemoteControlOverlay.attach(this) } catch (_: Exception) { remoteOverlay = null }
     }
 
     override fun onAccessibilityEvent(event: android.view.accessibility.AccessibilityEvent?) {
         if (event != null) {
             val pkg = event.packageName?.toString()
-            com.pr4nav.jarvis.companion.CompanionManager.onAccessibilityEvent(this, pkg, event.eventType)
         }
     }
 
     override fun onInterrupt() {}
 
     override fun onDestroy() {
+        try { remoteOverlay?.detach() } catch (_: Exception) {}
+        remoteOverlay = null
         instance = null
         super.onDestroy()
     }

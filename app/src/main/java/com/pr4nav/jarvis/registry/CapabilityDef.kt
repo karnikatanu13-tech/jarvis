@@ -14,8 +14,6 @@ enum class BackendType {
     FILESYSTEM,
     TERMUX,
     UBUNTU,
-    AGY,
-    OPENCODE,
     INTERNAL_STORE
 }
 

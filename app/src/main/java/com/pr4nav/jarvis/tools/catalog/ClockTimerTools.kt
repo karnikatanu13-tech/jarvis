@@ -3,7 +3,6 @@ package com.pr4nav.jarvis.tools.catalog
 import android.content.Intent
 import android.provider.AlarmClock
 import com.pr4nav.jarvis.capabilities.DeviceCapability
-import com.pr4nav.jarvis.needle.NeedleExecutor
 import com.pr4nav.jarvis.router.JarvisIntentRouter
 import com.pr4nav.jarvis.tools.CanonicalToolDef
 import com.pr4nav.jarvis.tools.catalog.CatalogSchemaHelper.ok
@@ -144,8 +143,9 @@ object ClockTimerTools {
             ),
             execute = { _, args ->
                 val loc = args.optString("location", "London")
-                val res = NeedleExecutor.resolveWorldTime(loc)
-                ok(res, mapOf("location" to loc))
+                val zone = try { java.time.ZoneId.of(loc) } catch (_: Exception) { java.time.ZoneId.systemDefault() }
+                val now = java.time.ZonedDateTime.now(zone)
+                ok(now.toLocalDate().toString() + " " + now.toLocalTime().withSecond(0).withNano(0).toString() + " (" + zone.id + ")", mapOf("location" to loc, "timezone" to zone.id))
             }
         ))
 

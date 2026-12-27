@@ -40,7 +40,7 @@ data class NormalizationTrace(
         append("• Args: $resolvedArgs\n")
         append("• Confidence: $confidence\n")
         append("• Qwen: SKIPPED\n")
-        append("• AGY: SKIPPED\n\n")
+        append("")
         append("FINAL: EXECUTE $targetTool($resolvedArgs)")
     }
 }

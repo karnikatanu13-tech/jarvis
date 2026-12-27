@@ -129,7 +129,6 @@ enum class ToolBackend {
     ANDROID_NATIVE,
     TERMUX,
     UBUNTU_PROOT,
-    OPENCODE_WORKSPACE,
     HYBRID
 }
 

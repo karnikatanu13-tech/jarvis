@@ -81,7 +81,6 @@ class CapabilitiesActivity : AppCompatActivity() {
                     R.id.chip_navigation -> "navigation"
                     R.id.chip_filesystem -> "filesystem"
                     R.id.chip_linux -> "terminal"
-                    R.id.chip_agents -> "agy"
                     R.id.chip_system -> "clock"
                     R.id.chip_workflows -> "workflow"
                     else -> "ALL"
@@ -98,7 +97,6 @@ class CapabilitiesActivity : AppCompatActivity() {
                 "terminal" -> cap.category == "terminal" || cap.category == "ubuntu"
                 "navigation" -> cap.category == "navigation" || cap.category == "communication"
                 "clock" -> cap.category == "clock" || cap.category == "camera" || cap.category == "clipboard" || cap.category == "settings" || cap.category == "memory" || cap.category == "gui"
-                "agy" -> cap.category == "agy" || cap.category == "opencode"
                 else -> cap.category.equals(selectedCategory, ignoreCase = true)
             }
 

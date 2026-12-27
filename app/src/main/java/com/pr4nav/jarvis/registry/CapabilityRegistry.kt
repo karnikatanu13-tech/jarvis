@@ -30,9 +30,7 @@ object CapabilityRegistry {
         registerDomain(NavCommDomain.getCapabilities())
         registerDomain(FileDomain.getCapabilities())
         registerDomain(LinuxDomain.getCapabilities())
-        registerDomain(AgentDomain.getCapabilities())
         registerDomain(SystemUiDomain.getCapabilities())
-        registerDomain(WorkflowDomain.getCapabilities())
         try { Log.i(TAG, "Initialized CapabilityRegistry with ${registry.size} capabilities.") } catch (_: Throwable) {}
     }
 
@@ -174,7 +172,6 @@ object CapabilityRegistry {
                 "camera" -> return MatchResult(registry["camera.open"]!!, emptyMap(), 0.98)
                 "settings" -> return MatchResult(registry["settings.open"]!!, emptyMap(), 0.98)
                 "terminal" -> return MatchResult(registry["gui.open.terminal"]!!, emptyMap(), 0.98)
-                "opencode" -> return MatchResult(registry["agent.opencode.open"] ?: registry["opencode.open"]!!, emptyMap(), 0.98)
                 "files", "file manager" -> return MatchResult(registry["gui.open.files"]!!, emptyMap(), 0.98)
                 "dashboard" -> return MatchResult(registry["gui.open.dashboard"]!!, emptyMap(), 0.98)
                 "diagnostics" -> return MatchResult(registry["gui.open.diagnostics"]!!, emptyMap(), 0.98)
@@ -198,33 +195,5 @@ object CapabilityRegistry {
         }
 
         return null
-    }
-
-    /**
-     * Export all registry schemas to Needle 3 tool format.
-     */
-    fun exportNeedleSchemas(): JSONArray {
-        val arr = JSONArray()
-        for (cap in registry.values) {
-            val schema = JSONObject().apply {
-                put("name", cap.id)
-                put("description", cap.description)
-                val params = JSONObject().apply {
-                    put("type", "object")
-                    val props = JSONObject()
-                    for (req in cap.requiredParams) {
-                        props.put(req, JSONObject().put("type", "string").put("description", req))
-                    }
-                    for (opt in cap.optionalParams) {
-                        props.put(opt, JSONObject().put("type", "string").put("description", opt))
-                    }
-                    put("properties", props)
-                    put("required", JSONArray(cap.requiredParams))
-                }
-                put("parameters", params)
-            }
-            arr.put(schema)
-        }
-        return arr
     }
 }

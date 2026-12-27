@@ -50,9 +50,12 @@ object AppSystemShortcutTools {
             description = "High-speed text-only screen capture that reads all text and coordinates on the current display. Saves to /storage/emulated/0/JARVIS/workspace/screen_capture.txt for immediate agent reading and virtual tap targeting.",
             argumentSchema = schema(),
             execute = { _, _ ->
-                val txt = JarvisAccessibilityService.screenTextWithCoordinates()
-                ok("📱 Text Screen Capture (+ coordinates saved to /storage/emulated/0/JARVIS/workspace/screen_capture.txt):\n$txt",
-                    mapOf("screenText" to txt, "txtPath" to "/storage/emulated/0/JARVIS/workspace/screen_capture.txt"))
+                val accessibility = JarvisAccessibilityService.screenTextWithCoordinates()
+                val vision = JarvisAccessibilityService.screenTextWithVision()
+                val txt = accessibility + "\\n\\n" + vision
+                ok("📱 Multimodal Screen Capture (Accessibility + root screenshot OCR):\\n$txt",
+                    mapOf("screenText" to txt, "accessibilityText" to accessibility, "ocrText" to vision,
+                        "txtPath" to "/storage/emulated/0/JARVIS/workspace/screen_capture.txt"))
             }
         )
         reg(readScreenDef)
@@ -91,6 +94,7 @@ object AppSystemShortcutTools {
                     if (clicked) ok("👆 Virtual touch clicked: \"$text\".", mapOf("target" to text))
                     else CatalogSchemaHelper.fail("CLICK_FAILED", "Element with text '$text' not found or could not be clicked")
                 } else if (x >= 0 && y >= 0) {
+                    JarvisAccessibilityService.remoteOverlay?.showTap(x.toFloat(), y.toFloat())
                     val tapped = JarvisAccessibilityService.gestureTap(x.toFloat(), y.toFloat())
                     if (tapped) ok("👆 Virtual touch tapped at ($x, $y).", mapOf("x" to x, "y" to y))
                     else CatalogSchemaHelper.fail("TAP_FAILED", "Failed to tap coordinates ($x, $y)")
@@ -116,6 +120,11 @@ object AppSystemShortcutTools {
                 }
                 val dir = args.optString("direction", "down").lowercase()
                 val forward = dir == "down" || dir == "forward"
+                val root = JarvisAccessibilityService.instance
+                val metrics = root?.resources?.displayMetrics
+                val x = (metrics?.widthPixels ?: 1080) / 2f
+                val y = (metrics?.heightPixels ?: 2200) * 0.58f
+                JarvisAccessibilityService.remoteOverlay?.showScroll(x, y, forward)
                 val r = AccessibilityCapability.scroll(forward)
                 if (r.success) ok("📜 Scrolled $dir.")
                 else CatalogSchemaHelper.fail("SCROLL_FAILED", "No scrollable container found on current screen")

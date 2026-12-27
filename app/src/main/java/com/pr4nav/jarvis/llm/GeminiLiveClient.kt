@@ -41,6 +41,10 @@ object GeminiLiveClient {
 
     private const val PREFS_NAME = "jarvis_live_prefs"
     private const val KEY_MODEL = "live_model"
+    private const val KEY_API = "gemini_api_key"
+
+    fun getApiKey(context: Context): String = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(KEY_API, "") ?: ""
+    fun setApiKey(context: Context, value: String) { context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putString(KEY_API, value.trim()).apply() }
 
     fun getSelectedModel(context: Context?): String {
         if (context == null) return MODEL_DIALOG
@@ -524,9 +528,9 @@ object GeminiLiveClient {
                 Thread.sleep(250)
             } catch (_: Exception) { }
         }
-        val apiKey = GeminiCloudLLM.getApiKey(context)
+        val apiKey = getApiKey(context)
         if (apiKey.isBlank()) {
-            listener.onError("Gemini API key missing — add it in Provider keys.")
+            listener.onError("Gemini API key missing — add it in Gemini Live settings.")
             return
         }
         this.listener = listener

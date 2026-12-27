@@ -218,17 +218,6 @@ object Shell {
         return termux(wrapUbuntu(command), timeoutMs, inUbuntu = false, viaName = "ubuntu")
     }
 
-    /**
-     * Autonomous AGY CLI execution inside PRoot Ubuntu.
-     * Uses Gemini 3.7 Flash (Low) without requiring an API key.
-     * Appends < /dev/null to prevent proot terminal hangs and tries Termux first,
-     * falling back smoothly to root su.
-     */
-    fun agy(prompt: String, model: String? = null, timeoutMs: Long = 45_000): Res {
-        // AGY disabled per configuration; primary models are Kira and Groq
-        return Res("", "AGY engine is disabled. Kira AI and Groq are active primary models.", -1, 0L, false, "disabled")
-    }
-
     fun termuxRaw(command: String, timeoutMs: Long = 30_000): Res {
         return termux(command, timeoutMs, inUbuntu = false, viaName = "termux-host")
     }

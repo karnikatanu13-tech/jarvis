@@ -24,7 +24,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.pr4nav.jarvis.R
-import com.pr4nav.jarvis.voice.JarvisVoiceEngine
 import java.io.File
 
 /**
@@ -64,7 +63,6 @@ class JarvisBrowserActivity : AppCompatActivity() {
     private lateinit var btnClose: ImageButton
     private lateinit var btnRefresh: ImageButton
 
-    private var voiceEngine: JarvisVoiceEngine? = null
     private var currentApp: JarvisBrowserApp? = null
     private var explanationSpeech: String? = null
     private var initialDataJson: String? = null
@@ -99,7 +97,6 @@ class JarvisBrowserActivity : AppCompatActivity() {
             return
         }
 
-        voiceEngine = JarvisVoiceEngine.getInstance(applicationContext)
 
         initViews()
         setupWebView()
@@ -171,7 +168,6 @@ class JarvisBrowserActivity : AppCompatActivity() {
             context = this,
             webView = webView,
             currentApp = currentApp!!,
-            voiceEngine = voiceEngine,
             onSaveRequested = { _, _ ->
                 runOnUiThread {
                     btnSave.text = "Saved ✓"
@@ -219,7 +215,6 @@ class JarvisBrowserActivity : AppCompatActivity() {
                 if (!explanationSpeech.isNullOrBlank()) {
                     val speech = explanationSpeech
                     explanationSpeech = null // only speak once on initial load
-                    voiceEngine?.speak(speech!!, interrupt = false)
                 }
             }
 
@@ -276,8 +271,6 @@ class JarvisBrowserActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        voiceEngine?.destroy()
-        voiceEngine = null
         try {
             webView.stopLoading()
             webView.loadUrl("about:blank")

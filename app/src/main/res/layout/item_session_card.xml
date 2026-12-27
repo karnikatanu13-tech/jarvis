@@ -24,7 +24,7 @@
             android:ellipsize="end"
             android:maxLines="1" />
 
-        <!-- Type Badge (CHAT / VOICE / AGY CODE) -->
+        <!-- Type Badge (CHAT) -->
         <TextView
             android:id="@+id/item_session_badge"
             android:layout_width="wrap_content"
